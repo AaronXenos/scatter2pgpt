@@ -525,7 +525,10 @@ by AaronXenos (https://github.com/AaronXenos)
         "-c", "--capacity",
         required=True,
         type=parse_size,
-        help="Total storage capacity in bytes (decimal or 0x hex, optional 'B' suffix, e.g. 255919652864 or 0x3b96000000).",
+        help=(
+            "Total capacity of UFS_LU2 / EMMC_USER in bytes "
+            "(decimal or 0x hex, optional 'B' suffix, e.g. 255919652864 or 0x3b96000000). "
+        ),
     )
     parser.add_argument(
         "-o", "--output",

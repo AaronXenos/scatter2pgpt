@@ -20,7 +20,10 @@ python scatter2pgpt.py -s MT6897_Android_scatter.xml -b 512 -c 0x3b96000000 -t E
 
 - `-s, --scatter PATH` (required): path to the MediaTek scatter XML file.
 - `-b, --block-size SIZE` (required): storage logical block size in bytes (e.g. `4096` / `0x1000` for UFS, `512` for eMMC).
-- `-c, --capacity SIZE` (required): total storage capacity in bytes (decimal or `0x` hex, optional `B` suffix, e.g. `255919652864` or `0x3b96000000`).
+- `-c, --capacity SIZE` (required): total capacity of `UFS_LU2` / `EMMC_USER` in bytes (decimal or `0x` hex, optional `B` suffix, e.g. `255919652864` or `0x3b96000000`). On a rooted Android device, you can get the hex size with:
+  ```sh
+  awk '{ printf "0x%x\n", $1 * 512 }' /sys/block/sdc/size
+  ```
 - `-o, --output PATH` (required): output path for the generated `pgpt.bin` file.
 - `-t, --storage-type {UFS,EMMC}`: storage type in scatter XML; defaults to `UFS`.
 - `-v, --version`: show version information and exit.
